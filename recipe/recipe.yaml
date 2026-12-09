@@ -1,15 +1,14 @@
 schema_version: 1
 
 context:
-  name: parso
   version: "0.8.8"
 
 package:
-  name: ${{ name|lower }}
+  name: parso
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  url: https://pypi.org/packages/source/p/parso/parso-${{ version }}.tar.gz
   sha256: 8cc31cc3fce25a75343bfa1bbb4037700fb9f695a6c4c3032b3cc4a53d1b996c
 
 build:
@@ -32,7 +31,9 @@ tests:
         - parso.pgen2
         - parso.python
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   license: MIT
